@@ -111,6 +111,17 @@ D_{\min}=\Theta_{d,\eta,\epsilon}\!\left(\max\{A,(A\ln n)^{1/(d+1)}\}\right).
 
 The lower bound allows all gates in the geometric model. A returning SWAP sweep delivers contact noise to all carriers in a cell, and Clifford stages spread support across cells. With SWAPs and onsite gates alone, the optimal depth is $`\Theta_{\eta,\epsilon}(A\ln n)`$. The input, reference and output conventions are the same as in the uniform-noise model.
 
+## Theorem D: disordered stationary contacts
+
+In the [disordered-contact variant](disordered_contacts.md#the-disorder-crossover), each site of the filled cube becomes a contact independently with probability $`p_n\ge p_0>0`$. The contact map stays fixed and is supplied before the circuit is chosen. With $`Q_n=-\ln(1-p_n)`$ and fixed half-diamond tolerance below $`1/2`$, the optimal depth is
+
+```math
+D_{\min}=\Theta_{d,\eta,\epsilon,p_0}\!\left(
+\max\left\{(\ln n)^{1/(d+1)},(\ln n/Q_n)^{1/d}\right\}\right)
+```
+
+with probability tending to one uniformly in $`p_n`$. At $`p_n=1`$ the second term is zero. The same law holds for a uniformly chosen contact set of exactly $`np_n`$ sites when that count is an integer. Empty contact regions give an additional causal lower bound. On the upper side, SWAP permutations and paid waits expose every wire to contacts at each Clifford checkpoint. The input, output, and reference conventions are those of Theorem S.
+
 ## Theorem A: the unrestricted-connectivity optimum
 
 Fix $`0<\eta<1`$ and $`0<\epsilon<1`$. On the complete interaction graph,

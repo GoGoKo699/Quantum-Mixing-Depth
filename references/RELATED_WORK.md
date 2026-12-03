@@ -14,6 +14,8 @@ Scrambling-induced sensitivity to local noise is an established mechanism. The r
 | [Dalzell et al. (2024)](#dalzell2024) | White-noise approximation for measured outputs of random noisy circuits | Comparison of noise regime and operational distance |
 | [Nelson and collaborators (2026)](#nelson2026) | Local mixing structure and efficient classical sampling | Distinction between sampling complexity and complete mixing |
 | [Watrous (2018)](#watrous2018) | Channels, trace distance, and completely bounded trace norm | Foundational channel and norm conventions |
+| [Alon, Chung and Graham (1994)](#alon1994) | Permutation routing by matching layers on Cartesian products | Grid routing at disordered contact checkpoints |
+| [Niroula, Gopalakrishnan and Gullans (2025)](#niroula2025) | Rare low-noise intervals in circuits with quenched spatial disorder | Comparison with the empty-region mechanism |
 
 <a id="quek2024"></a>
 
@@ -92,13 +94,29 @@ Theorem 1.1 gives a polynomial-time approximate sampler for geometrically local 
 
 Both papers clarify that classical simulability and local mixing can occur without complete replacement of arbitrary quantum information. Their sampling objectives are compatible with the [lower bound](../science/causal_bound.md) on the fastest full-register diamond-norm mixing protocol.
 
-<a id="watrous2018"></a>
-
 ## Stationary noise and contact geometry
 
 [Lovas, Agrawal and Vijay](https://arxiv.org/abs/2304.02664) study how encoded quantum information survives in one-dimensional circuits with Haar-random gates and boundary depolarization. [Li, Sang and Hsieh](https://arxiv.org/abs/2203.16555) analyze ensemble entanglement dynamics under bulk and boundary noise. These give boundary-noise models and information-retention precedents. The [stationary-contact theorem](../science/stationary_contacts.md) optimizes deterministic controls and charges every noise layer, with the error of the entire reference-assisted channel as its objective. Its contact-density crossover follows from matching a throughput bound with causal exposure.
 
 [Kivlichan et al.](https://arxiv.org/abs/1711.04789) use alternating nearest-neighbor SWAP matchings to reverse a line for simulation. The two-pass sweep here uses the corresponding ordinary SWAP matching pattern to return each carrier and expose it twice to a stationary noise contact. The earlier [Quantum Cooling Geometry](https://github.com/GoGoKo699/Quantum-Cooling-Geometry/blob/a60aee0cda44f2327a02564144a0e59ff8cdbf34/science/geometry.md) develops contact conveyors and a layout comparison for pure reset with bulk noise and ideal reset contacts. In complete mixing, the contacts supply partial depolarization, with a maximally mixed target, and the return sweeps operate inside Clifford checkpoints to obtain the contact-density law.
+
+<a id="alon1994"></a>
+
+### Alon, Chung and Graham: permutation routing on meshes
+
+Noga Alon, Fan R. K. Chung, and Ronald L. Graham, *Routing Permutations on Graphs via Matchings*, **SIAM Journal on Discrete Mathematics 7**, 513–530 (1994). [DOI](https://doi.org/10.1137/S0895480192236628). [Author-hosted full text](https://fanchung.ucsd.edu/wp/route.pdf).
+
+Section 5 gives routing bounds on Cartesian products by lifting matchings on the factors. The [disordered construction](../science/disordered_contacts.md#a-deterministic-circuit-for-blocks-with-enough-contacts) uses that routing ingredient to ensure every wire sees a paid interval of noise at each checkpoint. The noise placement, attenuation guarantee, and complete-channel comparison are the steps supplied here.
+
+<a id="niroula2025"></a>
+
+### Niroula, Gopalakrishnan and Gullans: spatial disorder and mitigation
+
+Pradeep Niroula, Sarang Gopalakrishnan, and Michael J. Gullans, *Error Mitigation Thresholds in Noisy Random Quantum Circuits*, **Physical Review B 112**, 024206 (2025). [DOI](https://doi.org/10.1103/qsmz-9kkh). [Full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC13131978/).
+
+Their Theorem 1 uses rare logarithmic low-noise intervals to find quasiprobability-mitigation instability for one-dimensional random circuits with quenched spatial variation. The [disorder crossover](../science/disordered_contacts.md#the-disorder-crossover) uses an empty-region observation to bound how quickly any allowed deterministic controls can physically erase a local input. It combines this with a matching constructive half-diamond upper bound in any fixed lattice dimension.
+
+<a id="watrous2018"></a>
 
 ## Watrous: channel and norm foundations
 
