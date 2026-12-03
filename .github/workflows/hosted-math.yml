@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
-      CAPTURE_REVISION: '44ab0a8d7f966ed36e200012b7258c7344c2ff39'
+      CAPTURE_REVISION: 'ce228b79af0287a84c7a53395e5dbdb091e4bfb9'
       PROBE_PAGE: 'science/disordered_contacts.md'
     steps:
       - name: Check out validation code and its source history
