@@ -68,6 +68,12 @@ The verification runner includes four stationary-contact checks. To run them ind
 | Two-qubit line | Exact Pauli Fourier error $`3/16`$ for the three-round Clifford sequence and $`3/8`$ for the best transport schedule, agreeing with direct Choi evolution. |
 | Non-Clifford witness | The contact-restricted inverse observable satisfies the adjoint identity and the norm and bias bounds in a dense two-layer fixture. |
 
+## Disordered contacts
+
+The [mesh and exposure verifier](check_disordered_contacts.py) exhausts all 720 destination permutations on a 2-by-3 mesh and checks 64 deterministic sample permutations on two three-dimensional meshes. Each planned layer must be a matching of nearest-neighbor SWAPs. A checkpoint with two adjacent contacts in the 2-by-3 block serves three batches, with three idle rounds per batch. The simulation checks the returned wire labels and counts contact noise after all SWAP and idle layers. It obtains 57 rounds with visit counts $`(45,33,6,12,12,6)`$. At retention 0.65, the exact Pauli distance formula gives half-diamond error approximately 0.08164674686 for this checkpoint channel.
+
+Two 5-by-5 contact maps with the same count check the geometric obstruction. Boundary contacts leave the center with a contact-free radius-one cone, while the distributed map contains a central contact. The verifier also checks every admissible minimum interval size for axis lengths 2 through 30, including short remainders. The [proof](../science/disordered_contacts.md#lower-bound-from-causal-exposure-and-empty-regions) explains why a contact-free cone yields a physical witness for arbitrary gates. The large-size probability and complete mixing guarantees follow from the analytic bounds.
+
 ## Reference output maintenance
 
 `expected_results.json` records the checked finite results. Updating it is an explicit authoring operation:

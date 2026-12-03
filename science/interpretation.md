@@ -57,6 +57,8 @@ When noise acts on one fixed contact per $`A`$ sites, each charged tick injects 
 
 Returning SWAP sweeps distribute the available local noise. Clifford spreading lets each sweep damp many components of a single input Pauli. This reduces the depth relative to a [transport-only schedule](stationary_contacts.md#transport-only-benchmark), where each wire must accumulate enough noise on its own. The total contact count also misses the [delay from clustering contacts](stationary_contacts.md#equal-contact-count-different-layouts).
 
+For a random fixed contact map, the largest empty regions impose a depth scale of order $`(\ln n/Q_n)^{1/d}`$, where $`Q_n=-\ln(1-p_n)`$ for contact probability $`p_n`$. A single central input bit can witness this delay. Once the blocks are large enough to avoid contact starvation, paid permutation layers and idle exposures can serve all their wires in constant-many batches. The [disorder crossover](disordered_contacts.md#the-disorder-crossover) combines the empty-region scale with the uniform-bath spacetime exposure scale. The [fixed-count comparison](disordered_contacts.md#comparing-layouts-at-the-same-contact-count) illustrates the change at identical contact count.
+
 ## Global accuracy and a local relaxation time
 
 Under passive depolarization, each local Pauli multiplier is $`\eta^D`$. A single qubit therefore approaches equilibrium in a number of rounds independent of register size, for fixed local accuracy.

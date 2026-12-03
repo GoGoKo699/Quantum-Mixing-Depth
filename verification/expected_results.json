@@ -262,6 +262,28 @@
       ]
     }
   ],
+  "disordered_contacts": {
+    "checkpoint_half_diamond": 0.08164674685512804,
+    "checkpoint_rounds": 57,
+    "clustered_contacts": [
+      0,
+      1
+    ],
+    "contact_count_in_equal_count_comparison": 16,
+    "contact_free_center_depth": 1,
+    "edge_tilings_checked": 464,
+    "exhaustive_2_by_3_permutations": 720,
+    "max_one_way_depth": 8,
+    "sampled_3d_permutations": 64,
+    "wire_contact_visits": [
+      45,
+      33,
+      6,
+      12,
+      12,
+      6
+    ]
+  },
   "line_certificates": [
     {
       "branch_weight_histogram": {

@@ -564,6 +564,7 @@ def main() -> int:
         raise SystemExit("NumPy is required for the independent dense checks; install verification/requirements.txt") from exc
 
     from check_stationary_contacts import run_checks as stationary_contact_checks
+    from check_disordered_contacts import run_checks as disordered_contact_checks
 
     line2 = line_certificate(2, LINE2)
     line3 = line_certificate(3, LINE3)
@@ -583,6 +584,7 @@ def main() -> int:
         "nonclifford_inverse_witness": inverse_witness_check(np),
         "passive_binomial_checks": passive_binomial_checks(np),
         "stationary_contacts": stationary_contact_checks(),
+        "disordered_contacts": disordered_contact_checks(),
         "status": "PASS",
     }
     # JSON normalizes integer dictionary keys so comparison matches the file.
@@ -606,6 +608,7 @@ def main() -> int:
         print("PASS: non-Clifford inverse witnesses and joint POVM product moments")
         print("PASS: passive Pauli-distribution versus binomial error formula")
         print("PASS: stationary-contact sweeps, finite channel comparisons, and inverse witness")
+        print("PASS: disordered-contact mesh routing, exposures, and empty-cone comparison")
         print(f"{'Wrote' if args.write_expected else 'Matched'} {EXPECTED.name}")
     return 0
 

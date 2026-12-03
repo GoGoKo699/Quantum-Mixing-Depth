@@ -9,10 +9,13 @@ Canonical entrypoints:
 - README.md: question, optimal-depth table, scientific and learning routes,
   reproduction, scope, purpose and contact.
 - science/model.md: authoritative model and quantifiers; Theorem G for regular
-  lattices, Theorem S for fixed noise contacts, Theorem A for unrestricted pairs,
-  and Proposition P for passive noise.
+  lattices, Theorem S for periodic contacts, Theorem D for disordered contacts,
+  Theorem A for unrestricted pairs, and Proposition P for passive noise.
 - science/stationary_contacts.md: throughput and causal lower bounds, returning
   SWAP sweeps and Clifford upper bound, transport comparison and layout effect.
+- science/disordered_contacts.md: high-probability crossover for fixed random
+  contact maps, arbitrary-gate empty-cone lower bound, paid mesh routing and
+  Clifford upper bound, and comparison at the same contact count.
 - science/channel_distance.md: exact noisy-Clifford Pauli reduction, Pauli-channel
   diamond distance, Fourier chi-square normalization, and block tensorization.
 - science/causal_bound.md: arbitrary-unitary inverse-observable converse; physical
@@ -55,6 +58,9 @@ Preserve these distinctions:
 - Noise retention eta lies strictly between zero and one and is fixed with size.
 - Uniform noise affects every site, including idle sites. In the stationary
   variant it acts only on the designated stationary contacts after each layer.
+- The disorder theorem assumes a fixed sampled map supplied to the circuit
+  planner and contact probability bounded below. It includes the fixed-count
+  uniformly random placement model.
 - The circuit is fixed independently of the unknown input.
 - No auxiliary qubits, resets, measurements, discarded outputs or runtime random
   controls are supplied to the upper constructions.

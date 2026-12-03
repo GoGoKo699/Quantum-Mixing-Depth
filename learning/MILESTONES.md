@@ -410,7 +410,7 @@ for a set $`S`$ of sites with disjoint cone histories. Explain why one valid inp
 
 **Dependencies and story role.** [M19](#m19), [M21](#m21), [M22](#m22), [M23](#m23), [M27](#m27). The earlier geometric upper bound supplies the support checkpoints. The stationary-contact construction supplies the bath exposure at those checkpoints.
 
-**Conceptual connection.** SWAPs distribute contact time across the cell. The Clifford gates spread Pauli support, so one sweep through a checkpoint can attenuate a single input signal on several qubits at once.
+**Conceptual connection.** SWAPs distribute contact time across the cell. The Clifford gates spread Pauli support, so one sweep through a checkpoint can attenuate a single input signal on several qubits at once. On an irregular block, assigning each batch to true contacts, idling for paid noise, and reversing the swaps plays the same role. Track the exposure of each wire in the [disordered layout construction](../science/disordered_contacts.md#a-deterministic-circuit-for-blocks-with-enough-contacts).
 
 **Source pointers.** Watrous [§2.2.1][w2] for tensor products and composition and [§3.3.2][w3] for complete error. See [returning sweeps and the Clifford upper bound](../science/stationary_contacts.md#returning-sweeps-and-clifford-upper-bound) and [geometric scope](../science/geometric_construction.md#scope-and-inherited-ingredients).
 
@@ -424,7 +424,7 @@ for a set $`S`$ of sites with disjoint cone histories. Explain why one valid inp
 
 **Dependencies and story role.** [M14](#m14), [M26](#m26), [M27](#m27), [M28](#m28). This identifies the effect of support spreading at fixed placement and the effect of placement at fixed contact count.
 
-**Conceptual connection.** Nonuniform contact time leaves many small residual biases, and clustering can keep entire input regions out of contact for many rounds. Both effects are visible in the complete-channel criterion.
+**Conceptual connection.** Nonuniform contact time leaves many small residual biases, and clustering can keep entire input regions out of contact for many rounds. With random fixed contact locations, a rare empty cube has the same effect. Use the [empty-region proof](../science/disordered_contacts.md#lower-bound-from-causal-exposure-and-empty-regions) to explain the remaining bias at its center and why one such cube typically exists. Compare the [periodic and random layouts at the same count](../science/disordered_contacts.md#comparing-layouts-at-the-same-contact-count).
 
 **Source pointers.** Watrous [§3.2][w3] for fidelity and trace distance. See [the transport-only benchmark](../science/stationary_contacts.md#transport-only-benchmark) and [equal contact count with different layouts](../science/stationary_contacts.md#equal-contact-count-different-layouts).
 
@@ -434,7 +434,7 @@ for a set $`S`$ of sites with disjoint cone histories. Explain why one valid inp
 
 **Central question.** How do interaction geometry and bath placement jointly determine the cost of erasing all input information?
 
-**Understanding target.** Recover the uniform-bath laws and the stationary-contact crossover under the common complete-channel target.
+**Understanding target.** Recover the uniform-bath laws and the periodic and disordered contact crossovers under the common complete-channel target.
 
 ```math
 \begin{aligned}
@@ -447,12 +447,15 @@ D_{\min}(K_n,\eta,\epsilon)
 &=\Theta_{\eta,\epsilon}(\log\log n),\\
 D_{\mathrm{contact}}
 &=\Theta_{d,\eta,\epsilon}\!\left(\max\{A,(A\log n)^{1/(d+1)}\}\right),\\
+D_{\mathrm{disorder}}
+&=\Theta_{d,\eta,\epsilon,p_0}\!\left(
+\max\{(\ln n)^{1/(d+1)},(\ln n/Q_n)^{1/d}\}\right),\\
 D_{\mathrm{transport}}
 &=\Theta_{d,\eta,\epsilon}(A\log n).
 \end{aligned}
 ```
 
-Explain which bound determines the depth in each regime, including the crossover near $`A\asymp(\log n)^{1/d}`$. State the aligned Cartesian hypothesis for the stationary-contact law and the fixed noise and error convention. Identify the respective roles of line Clifford compilation, unrestricted Pauli spreading, and the returning-sweep construction. Distinguish complete mixing from local relaxation or pure-state initialization.
+Explain which bound determines the depth in each regime. State the aligned Cartesian hypothesis for the periodic contact law. For the [high-probability disorder law](../science/disordered_contacts.md#the-disorder-crossover), state the supplied map assumption, the lower bound on $`p_n`$, and $`Q_n=-\ln(1-p_n)`$. Identify the roles of line Clifford compilation, unrestricted Pauli spreading, returning sweeps, and batch routing. Distinguish complete mixing from local relaxation or pure-state initialization.
 
 **Dependencies and story role.** [M14](#m14), [M18](#m18), [M23](#m23), [M25](#m25), [M26](#m26), [M27](#m27), [M28](#m28), [M29](#m29). This connects each depth law to its model, converse, and construction.
 
