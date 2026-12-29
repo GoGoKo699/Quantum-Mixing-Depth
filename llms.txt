@@ -82,3 +82,9 @@ Preserve these distinctions:
 - Watrous (2018) is the single educational anchor. The bridge distinguishes its
   foundations from locally supplied derivations and imported research theorems.
 
+## Sparse random contacts
+
+When the independent contact probability p tends to zero but np diverges, the [sparse-contact law](science/extension.md) gives typical optimal depth Θ(max{1/p, (ln(np)/p)^(1/d)}). Too few contacts limit the total noise injected. Large empty regions prevent information from reaching even one contact in time. A circuit that tolerates a small fraction of missed wires attains both bounds.
+- Derivation and limits — science/extension.md
+- Worked exercise — learning/MILESTONES.md
+- Numerical checks — verification/check_extension.py

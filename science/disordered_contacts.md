@@ -54,3 +54,7 @@ The theorem uses the realized contact map for offline circuit design. It fixes t
 The same depth law holds for a uniformly random contact set of fixed size $`M`$ with $`p_n=M/n\ge p_0`$. For $`M\lt n`$, this model is the independent model conditioned on precisely $`M`$ successes. When $`np_n=M`$ is an integer, $`M`$ is a mode of the binomial distribution, so the conditioning event has probability at least $`1/(n+1)`$. In the upper bound one can choose the constant in $`m`$ to make the bad-map probability at most $`n^{-3}`$. The lower-bound failure in the empty-region regime already decays faster than this rate. Thus both bounds survive conditioning. The case $`M=n`$ is deterministic.
 
 For example, when the lattice admits a regular grid with one contact per fixed $`A>1`$ sites, compare it to a uniformly random set of exactly $`n/A`$ contacts. With the same bath retention and target error, the periodic grid attains $`\Theta((\ln n)^{1/(d+1)})`$, while the random set requires $`\Theta((\ln n)^{1/d})`$ with high probability. The contact count and the tolerated error are identical. The random map has contact-free regions that are too large to be mixed at the periodic depth.
+
+## Beyond positive density
+
+For independent contact probabilities tending to zero and diverging expected count, the [sparse-contact law](extension.md) identifies the additional throughput constraint and the size of the largest relevant holes.

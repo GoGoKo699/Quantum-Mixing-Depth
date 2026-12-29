@@ -91,3 +91,7 @@ The exhaustive line and checkpoint results are finite integer certificates for t
 The 27-qubit test is a sample and does not certify its global minimum. The dense checks use floating-point arithmetic rather than interval arithmetic. The direct Choi trace distance equals the diamond error here because the analytically decoded channel is a Pauli channel; this equality is not assumed for arbitrary channels. The non-Clifford example tests inverse witnesses and a specific valid input, not its entire diamond norm.
 
 No benchmark of a continuously driven noisy Hamiltonian, experimental hardware, practical compiler, or typical random-circuit mixing is performed.
+
+## Sparse random contacts
+
+From the repository root run `python3 verification/check_extension.py`. The [script](check_extension.py) checks finite instances of the [argument](../science/extension.md). Its assertions do not certify the general theorem.
