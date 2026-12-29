@@ -33,6 +33,12 @@ One uniform-noise round applies disjoint one- or two-qubit unitaries, followed b
 
 The lower bounds allow arbitrary unitary gates. Matching upper constructions use fixed Clifford circuits, with **no auxiliary qubits, measurements, resets, discarded outputs, or fresh random control choices during execution**.
 
+## Sparse random contacts
+
+When the independent contact probability p tends to zero but np diverges, the [sparse-contact law](science/extension.md) gives typical optimal depth Θ(max{1/p, (ln(np)/p)^(1/d)}). Too few contacts limit the total noise injected. Large empty regions prevent information from reaching even one contact in time. A circuit that tolerates a small fraction of missed wires attains both bounds.
+
+[Worked exercise](learning/MILESTONES.md) · [Finite check](verification/check_extension.py)
+
 ## Why geometry sets the rate
 
 A local Pauli operator can spread over order $`D^d`$ sites in depth $`D`$. Its accumulated exposure to independent noise is therefore limited by a spacetime volume of order $`D^{d+1}`$. The converse turns this causal restriction into a physical distinguishability bound using inverse-channel observables on disjoint histories.

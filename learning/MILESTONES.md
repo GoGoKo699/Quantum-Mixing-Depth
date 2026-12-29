@@ -471,3 +471,9 @@ The [Watrous bridge](WATROUS_BRIDGE.md) provides the notation translation and a 
 [w2]: https://cs.uwaterloo.ca/~watrous/TQI/TQI.2.pdf
 [w3]: https://cs.uwaterloo.ca/~watrous/TQI/TQI.3.pdf
 [w4]: https://cs.uwaterloo.ca/~watrous/TQI/TQI.4.pdf
+
+## Apply the final milestone
+
+**Why allow a missed wire?** On each side of a one-dimensional spreading circuit, inspect the support of a nonidentity Pauli. The two checkpoint weights sum to at least one tenth of the block size. Even if the same one percent of wires miss every contact, removing those positions from both counts still leaves at least eight percent of the block size in total. This permits parallel sweeps on short pieces of the chain.
+
+[Full derivation](../science/extension.md) · [Overview](../README.md)
